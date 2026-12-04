@@ -25,7 +25,7 @@ export default async function HomePage() {
               <div className="availability"><span className="availability-dot" /> AVAILABLE FOR LEARNING, COLLABORATION & NEW IDEAS</div>
               <p className="hero-kicker">HELLO, WORLD. I&apos;M BUILDING WITH PURPOSE.</p>
               <h1>Turning ideas into <span>digital reality.</span></h1>
-              <p className="hero-description">I&apos;m a third-year Computer Science student exploring the space between code and creativity — building useful software, learning out loud and making the web a little better.</p>
+              <p className="hero-description">I&apos;m  Computer Science student exploring the space between code and creativity — building useful software, learning out loud and making the web a little better.</p>
               <div className="hero-actions"><Link className="button button-primary" href="/projects">Explore my work <ArrowUpRight size={17} /></Link><Link className="button button-ghost" href="#contact">Let&apos;s connect <ArrowRight size={17} /></Link></div>
               <div className="hero-meta"><span><span className="meta-line" /> BASED IN THE DIGITAL WORLD</span><span>CS STUDENT · BUILDER · PROBLEM SOLVER</span></div>
             </div>
