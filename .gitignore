@@ -1,0 +1,15 @@
+
+node_modules/
+.next/
+.vercel/
+
+# Environment secrets
+.env*
+!.env.example
+
+# Other generated files
+out/
+build/
+.DS_Store
+*.pem
+*.tsbuildinfo
