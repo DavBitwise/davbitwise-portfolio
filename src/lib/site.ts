@@ -7,7 +7,7 @@ export const siteConfig = {
   title: "Dawit D. | DAVBITWISE - Computer Science Student & Developer",
 
   description:
-    "The personal portfolio of Dawit D., a third-year Computer Science student building with Python and modern web technologies.",
+    "The personal portfolio of Dawit D., studying Computer Science student building with Python and modern web technologies.",
 
   role: "Third-year Computer Science Student · Developer",
 
