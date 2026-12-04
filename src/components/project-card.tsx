@@ -1,15 +1,25 @@
-import Link from "next/link";
 import { ArrowUpRight, Github, Globe2 } from "lucide-react";
 import type { Project } from "@/lib/content";
 
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
+  const hasPublicLinks = Boolean(project.githubUrl || project.liveUrl);
+
   return (
     <article className={`project-card ${project.featured ? "project-featured" : ""}`}>
       <div className="project-card-top">
         <span className="project-number">0{index + 1} / PROJECT</span>
         <div className="project-links">
-          {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} source code`}><Github size={17} /></a>}
-          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} live demo`}><Globe2 size={17} /></a>}
+          {project.githubUrl && (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} source code`}>
+              <Github size={15} /><span>Source</span>
+            </a>
+          )}
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live demo`}>
+              <Globe2 size={15} /><span>Live demo</span>
+            </a>
+          )}
+          {!hasPublicLinks && <span className="project-link-note">Public links not added</span>}
         </div>
       </div>
       <div className="project-art" aria-hidden="true">
