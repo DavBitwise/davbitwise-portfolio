@@ -128,3 +128,4 @@ DNS values can differ by project and may change, so use the records shown in you
 ## Tech stack
 
 Next.js App Router · React · TypeScript · Custom CSS · Neon PostgreSQL · Zod · JOSE · Resend · Vercel
+DAVBITWISE - Personal Developer Portfolio
