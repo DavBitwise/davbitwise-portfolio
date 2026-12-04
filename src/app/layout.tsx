@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     url: "https://davbitwise.dev",
-    images: ["/og-image.svg"],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "DAVBITWISE — Bots, web apps and practical tools" }],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/og-image.svg"],
+    images: [{ url: "/og-image.png", alt: "DAVBITWISE — Bots, web apps and practical tools" }],
   },
   icons: { icon: "/favicon.svg" },
 };
