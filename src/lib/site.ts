@@ -7,14 +7,13 @@ export const siteConfig = {
   title: "Dawit D. | DAVBITWISE - Computer Science Student & Developer",
 
   description:
-    "The personal portfolio of Dawit D., studying Computer Science student building with Python and modern web technologies.",
+    "The personal portfolio of Dawit D., a Computer Science student building  with Python and modern web technologies.",
 
-  role: "Third-year Computer Science Student · Developer",
+  role: "Computer Science Student · Developer",
 
   email: "davbitwise@gmail.com",
-
   socials: {
-    github: " ",
+    github: "https://github.com/DavBitwise",
     linkedin: "https://www.linkedin.com/in/davbitwise/",
     telegram: "",
   },
