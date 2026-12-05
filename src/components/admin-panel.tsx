@@ -2,7 +2,6 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { ArrowUpRight, FileText, FolderKanban, Inbox, LogOut, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
-
 type Project = { id: number; title: string; description: string; stack: string[]; liveUrl: string | null; githubUrl: string | null; featured: boolean };
 type Post = { id: number; title: string; slug: string; excerpt: string; content: string; published: boolean };
 type Message = { id: number; name: string; email: string; subject: string | null; message: string; createdAt: string };
@@ -82,7 +81,7 @@ export function AdminPanel() {
     finally { setSaving(false); }
   }
 
-  async function removeItem(resource: "projects" | "posts", id: number) {
+  async function removeItem(resource: "projects" | "posts" | "messages", id: number) {
     if (!window.confirm("Delete this item? This cannot be undone.")) return;
     const response = await fetch(`/api/admin?resource=${resource}&id=${id}`, { method: "DELETE" });
     const result = await response.json();
@@ -156,7 +155,7 @@ export function AdminPanel() {
             </div>}
 
             {tab === "messages" && <div className="admin-list-panel inbox-panel"><div className="admin-panel-heading"><div><span className="eyebrow">CONTACT FORM</span><h2>Inbox</h2></div><span className="count-pill">{messages.length} messages</span></div>
-              {messages.length === 0 ? <p className="empty-state">No messages yet. New contact form submissions will appear here.</p> : messages.map((message) => <article className="message-card" key={message.id}><div className="message-card-top"><strong>{message.name}</strong><a href={`mailto:${message.email}`}>{message.email} <ArrowUpRight size={13} /></a><time>{new Date(message.createdAt).toLocaleString()}</time></div><h3>{message.subject || "No subject"}</h3><p>{message.message}</p></article>)}
+              {messages.length === 0 ? <p className="empty-state">No messages yet. New contact form submissions will appear here.</p> : messages.map((message) => <article className="message-card" key={message.id}><div className="message-card-top"><strong>{message.name}</strong><a href={`mailto:${message.email}`}>{message.email} <ArrowUpRight size={13} /></a><time>{new Date(message.createdAt).toLocaleString()}</time></div><h3>{message.subject || "No subject"}</h3><p>{message.message}</p><button onClick={() => void removeItem("messages", message.id)} aria-label="Delete message"><Trash2 size={15} /></button></article>)}
             </div>}
           </>
         )}

@@ -30,11 +30,11 @@ export async function GET(request: NextRequest) {
   const resource = request.nextUrl.searchParams.get("resource");
   try {
     if (resource === "projects") {
-      const items = await sql`SELECT id, title, description, stack, live_url AS "liveUrl", github_url AS "githubUrl", featured, created_at AS "createdAt" FROM projects ORDER BY created_at DESC`;
+      const items = await sql`SELECT id, title, description, stack, live_url AS "liveUrl", github_url AS "githubUrl", featured, created_at AS "createdAt" FROM projects WHERE lower(title) NOT LIKE '%davetgen%' AND lower(description) NOT LIKE '%davetgen%' ORDER BY created_at DESC`;
       return NextResponse.json({ items });
     }
     if (resource === "posts") {
-      const items = await sql`SELECT id, title, slug, excerpt, content, published, created_at AS "createdAt" FROM posts ORDER BY created_at DESC`;
+      const items = await sql`SELECT id, title, slug, excerpt, content, published, created_at AS "createdAt" FROM posts WHERE lower(title) NOT LIKE '%davetgen%' AND lower(slug) NOT LIKE '%davetgen%' AND lower(content) NOT LIKE '%davetgen%' ORDER BY created_at DESC`;
       return NextResponse.json({ items });
     }
     if (resource === "messages") {
@@ -118,6 +118,7 @@ export async function DELETE(request: NextRequest) {
   try {
     if (resource === "projects") await sql`DELETE FROM projects WHERE id = ${id}`;
     else if (resource === "posts") await sql`DELETE FROM posts WHERE id = ${id}`;
+    else if (resource === "messages") await sql`DELETE FROM messages WHERE id = ${id}`;
     else return fail("Unknown resource.");
     return NextResponse.json({ ok: true });
   } catch {

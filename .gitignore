@@ -1,15 +1,23 @@
 
+# Dependencies
 node_modules/
-.next/
-.vercel/
 
-# Environment secrets
+# Next.js
+.next/
+out/
+build/
+
+# Claude Code
+.claude/
+
+# Private credentials
 .env*
 !.env.example
 
-# Other generated files
-out/
-build/
+# Vercel
+.vercel/
+
+# Generated files
 .DS_Store
 *.pem
 *.tsbuildinfo

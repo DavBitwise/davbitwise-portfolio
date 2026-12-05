@@ -1,10 +1,10 @@
 # DAVBITWISE — Full-stack portfolio
 
-A premium dark developer portfolio for **davbitwise.dev**, built with Next.js App Router, TypeScript, PostgreSQL (Neon), secure admin sessions and an optional Resend email notification integration.
+A personal portfolio for **davbitwise.dev**, built with Next.js App Router, TypeScript, PostgreSQL (Neon), secure admin sessions and an optional Resend email notification integration.
 
 ## What's included
 
-- Responsive portfolio homepage, About, Skills, Projects, Writing and Contact sections
+- Responsive personal portfolio homepage with About, Toolkit, Current Focus, Work, Writing and Contact sections
 - Projects page and blog/article routes
 - Contact form with server-side validation, honeypot and lightweight rate limiting
 - Basic per-instance throttling on the admin login endpoint
@@ -12,7 +12,7 @@ A premium dark developer portfolio for **davbitwise.dev**, built with Next.js Ap
 - Optional email notifications through Resend
 - Password-protected admin dashboard at `/admin/login`
 - Admin CRUD for projects and articles; inbox view for contact submissions
-- Starter database schema and seed projects/articles
+- Starter database schema and seed personal portfolio content
 - Existing-database content update script at `database/portfolio-content-update.sql`
 - Vercel deployment and custom-domain instructions
 
@@ -38,7 +38,7 @@ The public portfolio can render with local starter content before you connect a 
 4. Paste and run `database/schema.sql`.
 5. Put the connection string in `.env.local` as `DATABASE_URL`.
 
-The schema creates `projects`, `posts` and `messages`, then adds the starter DavetGen and portfolio entries plus three build-note articles if they do not already exist.
+The schema creates `projects`, `posts` and `messages`, then adds the portfolio project and personal writing entries if they do not already exist.
 
 ## 3. Configure the admin login
 
@@ -79,11 +79,9 @@ Use a sender address verified by Resend. The domain registration at Name.com doe
 
 Edit `src/lib/site.ts`:
 
-- Add your real GitHub, LinkedIn and Telegram URLs (the social icons appear once a URL is configured).
 - Add your email if you want to show a direct email address.
 - Review the wording in the homepage and skills section so it accurately reflects your experience.
 
-Add only projects you have actually built. Add exact public repository and demo URLs in the admin dashboard when they are ready to share. DavetGen currently has no public source/demo URL configured in this starter content; add its exact public Telegram or repository URL when you have it.
 
 ## 6. Deploy to Vercel
 
@@ -122,6 +120,7 @@ DNS values can differ by project and may change, so use the records shown in you
 | `/projects` | All projects |
 | `/blog` | Published articles |
 | `/blog/[slug]` | Article detail |
+| `/feed.xml` | RSS feed |
 | `/admin/login` | Admin sign-in |
 | `/admin` | Protected content dashboard |
 | `/api/contact` | Contact form endpoint |
@@ -129,7 +128,7 @@ DNS values can differ by project and may change, so use the records shown in you
 ## Tech stack
 
 Next.js App Router · React · TypeScript · Custom CSS · Neon PostgreSQL · Zod · JOSE · Resend · Vercel
-DAVBITWISE - Personal Developer Portfolio
+DAVBITWISE — Personal Portfolio
 
 
 ## 8. Apply the updated portfolio content to an existing Neon database
@@ -142,6 +141,5 @@ If you already ran the original `database/schema.sql`, do **not** rerun it just 
 4. Paste the SQL into Neon and run it once.
 5. Refresh the public site and the admin dashboard.
 
-This migration updates the two starter project descriptions, adds the verified portfolio repository/live links, refreshes the existing learning-in-public article and inserts two additional build notes. It does not modify your login credentials or contact messages.
+This migration removes the old project and article records that are no longer part of the personal portfolio, updates the Davbitwise Portfolio entry, and refreshes the personal writing entries. It does not modify your login credentials or contact messages.
 
-The DavetGen card intentionally has no public link until you provide its exact public bot or repository URL. Do not invent a URL just to fill the card.
