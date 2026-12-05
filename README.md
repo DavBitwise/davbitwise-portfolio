@@ -12,7 +12,8 @@ A premium dark developer portfolio for **davbitwise.dev**, built with Next.js Ap
 - Optional email notifications through Resend
 - Password-protected admin dashboard at `/admin/login`
 - Admin CRUD for projects and articles; inbox view for contact submissions
-- Starter database schema and seed project
+- Starter database schema and seed projects/articles
+- Existing-database content update script at `database/portfolio-content-update.sql`
 - Vercel deployment and custom-domain instructions
 
 ## 1. Run locally
@@ -37,7 +38,7 @@ The public portfolio can render with local starter content before you connect a 
 4. Paste and run `database/schema.sql`.
 5. Put the connection string in `.env.local` as `DATABASE_URL`.
 
-The schema creates `projects`, `posts` and `messages`. It also inserts a starter DavetGen project if one does not already exist.
+The schema creates `projects`, `posts` and `messages`, then adds the starter DavetGen and portfolio entries plus three build-note articles if they do not already exist.
 
 ## 3. Configure the admin login
 
@@ -82,7 +83,7 @@ Edit `src/lib/site.ts`:
 - Add your email if you want to show a direct email address.
 - Review the wording in the homepage and skills section so it accurately reflects your experience.
 
-Add real projects and blog posts from the admin dashboard. Replace the sample DavetGen project description or add a repository/demo URL when you are ready to share them publicly.
+Add only projects you have actually built. Add exact public repository and demo URLs in the admin dashboard when they are ready to share. DavetGen currently has no public source/demo URL configured in this starter content; add its exact public Telegram or repository URL when you have it.
 
 ## 6. Deploy to Vercel
 
@@ -129,3 +130,18 @@ DNS values can differ by project and may change, so use the records shown in you
 
 Next.js App Router · React · TypeScript · Custom CSS · Neon PostgreSQL · Zod · JOSE · Resend · Vercel
 DAVBITWISE - Personal Developer Portfolio
+
+
+## 8. Apply the updated portfolio content to an existing Neon database
+
+If you already ran the original `database/schema.sql`, do **not** rerun it just to update the portfolio text. Instead:
+
+1. Open your Neon project and select the database used by this website.
+2. Open **SQL Editor**.
+3. Open `database/portfolio-content-update.sql` from this project and copy its contents.
+4. Paste the SQL into Neon and run it once.
+5. Refresh the public site and the admin dashboard.
+
+This migration updates the two starter project descriptions, adds the verified portfolio repository/live links, refreshes the existing learning-in-public article and inserts two additional build notes. It does not modify your login credentials or contact messages.
+
+The DavetGen card intentionally has no public link until you provide its exact public bot or repository URL. Do not invent a URL just to fill the card.
