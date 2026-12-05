@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { z } from "zod";
 import { isAdmin } from "@/lib/auth";
 import { getSql } from "@/lib/db";
@@ -60,6 +61,7 @@ export async function POST(request: NextRequest) {
       if (!parsed.success) return fail(parsed.error.issues[0]?.message || "Invalid project.");
       const p = parsed.data;
       const result = await sql`INSERT INTO projects (title, description, stack, live_url, github_url, featured) VALUES (${p.title}, ${p.description}, ${p.stack}, ${p.liveUrl || null}, ${p.githubUrl || null}, ${p.featured}) RETURNING id`;
+      revalidateTag(resource === "projects" ? "public-projects" : "public-posts");
       return NextResponse.json({ ok: true, id: result[0]?.id });
     }
     if (resource === "posts") {
@@ -67,6 +69,7 @@ export async function POST(request: NextRequest) {
       if (!parsed.success) return fail(parsed.error.issues[0]?.message || "Invalid article.");
       const p = parsed.data;
       const result = await sql`INSERT INTO posts (title, slug, excerpt, content, published) VALUES (${p.title}, ${p.slug}, ${p.excerpt}, ${p.content}, ${p.published}) RETURNING id`;
+      revalidateTag("public-posts");
       return NextResponse.json({ ok: true, id: result[0]?.id });
     }
     return fail("Unknown resource.");
@@ -92,6 +95,7 @@ export async function PATCH(request: NextRequest) {
       if (!parsed.success) return fail(parsed.error.issues[0]?.message || "Invalid project.");
       const p = parsed.data;
       await sql`UPDATE projects SET title = ${p.title}, description = ${p.description}, stack = ${p.stack}, live_url = ${p.liveUrl || null}, github_url = ${p.githubUrl || null}, featured = ${p.featured} WHERE id = ${id}`;
+      revalidateTag(resource === "projects" ? "public-projects" : "public-posts");
       return NextResponse.json({ ok: true });
     }
     if (resource === "posts") {
@@ -99,6 +103,7 @@ export async function PATCH(request: NextRequest) {
       if (!parsed.success) return fail(parsed.error.issues[0]?.message || "Invalid article.");
       const p = parsed.data;
       await sql`UPDATE posts SET title = ${p.title}, slug = ${p.slug}, excerpt = ${p.excerpt}, content = ${p.content}, published = ${p.published}, updated_at = NOW() WHERE id = ${id}`;
+      revalidateTag("public-posts");
       return NextResponse.json({ ok: true });
     }
     return fail("Unknown resource.");
@@ -120,6 +125,7 @@ export async function DELETE(request: NextRequest) {
     else if (resource === "posts") await sql`DELETE FROM posts WHERE id = ${id}`;
     else if (resource === "messages") await sql`DELETE FROM messages WHERE id = ${id}`;
     else return fail("Unknown resource.");
+    if (resource === "projects" || resource === "posts") revalidateTag(resource === "projects" ? "public-projects" : "public-posts");
     return NextResponse.json({ ok: true });
   } catch {
     return fail("Could not delete item.", 500);

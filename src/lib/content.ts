@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { getSql } from "@/lib/db";
 
 export type Project = {
@@ -88,64 +90,65 @@ export function formatPostDate(value?: string): string {
   return new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(date);
 }
 
-export async function getProjects(): Promise<Project[]> {
+// Cache only public, successful reads; never cache admin data or contact messages.
+// Successful admin writes invalidate these tags (see the admin API).
+const readProjects = unstable_cache(async (): Promise<Project[]> => {
   const sql = getSql();
-  if (!sql) return fallbackProjects;
-  try {
-    const rows = await sql`
-      SELECT id, title, description, stack, live_url AS "liveUrl",
-             github_url AS "githubUrl", featured, created_at AS "createdAt"
-      FROM projects
-      WHERE lower(title) NOT LIKE '%davetgen%'
-        AND lower(description) NOT LIKE '%davetgen%'
-      ORDER BY featured DESC, created_at DESC, id DESC
-    `;
-    return (rows as Project[]).filter(isPublicProject);
-  } catch {
-    return fallbackProjects;
-  }
-}
+  if (!sql) throw new Error("Database not configured");
+  const rows = await sql`
+    SELECT id, title, description, stack, live_url AS "liveUrl",
+           github_url AS "githubUrl", featured, created_at AS "createdAt"
+    FROM projects
+    WHERE lower(title) NOT LIKE '%davetgen%'
+      AND lower(description) NOT LIKE '%davetgen%'
+    ORDER BY featured DESC, created_at DESC, id DESC
+  `;
+  return (rows as Project[]).filter(isPublicProject);
+}, ["public-projects-v1"], { revalidate: 60, tags: ["public-projects"] });
 
-export async function getPosts(): Promise<Post[]> {
+const readPosts = unstable_cache(async (): Promise<Post[]> => {
   const sql = getSql();
-  if (!sql) return fallbackPosts;
-  try {
-    const rows = await sql`
-      SELECT id, title, slug, excerpt, content, published,
-             created_at AS "createdAt"
-      FROM posts
-      WHERE published = true
-        AND lower(title) NOT LIKE '%davetgen%'
-        AND lower(slug) NOT LIKE '%davetgen%'
-        AND lower(content) NOT LIKE '%davetgen%'
-      ORDER BY created_at DESC, id DESC
-    `;
-    return (rows as Post[]).filter(isPublicPost);
-  } catch {
-    return fallbackPosts;
-  }
-}
+  if (!sql) throw new Error("Database not configured");
+  const rows = await sql`
+    SELECT id, title, slug, excerpt, content, published,
+           created_at AS "createdAt"
+    FROM posts
+    WHERE published = true
+      AND lower(title) NOT LIKE '%davetgen%'
+      AND lower(slug) NOT LIKE '%davetgen%'
+      AND lower(content) NOT LIKE '%davetgen%'
+    ORDER BY created_at DESC, id DESC
+  `;
+  return (rows as Post[]).filter(isPublicPost);
+}, ["public-posts-v1"], { revalidate: 60, tags: ["public-posts"] });
 
-export async function getPostBySlug(slug: string): Promise<Post | null> {
+const readPost = unstable_cache(async (slug: string): Promise<Post | null> => {
   const sql = getSql();
-  if (sql) {
-    try {
-      const rows = await sql`
-        SELECT id, title, slug, excerpt, content, published,
-               created_at AS "createdAt"
-        FROM posts
-        WHERE slug = ${slug} AND published = true
-          AND lower(title) NOT LIKE '%davetgen%'
-          AND lower(content) NOT LIKE '%davetgen%'
-        LIMIT 1
-      `;
-      const post = (rows[0] as Post | undefined) ?? null;
-      return post && isPublicPost(post) ? post : null;
-    } catch {
-      const post = fallbackPosts.find((item) => item.slug === slug) ?? null;
-      return post && isPublicPost(post) ? post : null;
-    }
-  }
-  const post = fallbackPosts.find((item) => item.slug === slug) ?? null;
+  if (!sql) throw new Error("Database not configured");
+  const rows = await sql`
+    SELECT id, title, slug, excerpt, content, published,
+           created_at AS "createdAt"
+    FROM posts
+    WHERE slug = ${slug} AND published = true
+      AND lower(title) NOT LIKE '%davetgen%'
+      AND lower(content) NOT LIKE '%davetgen%'
+    LIMIT 1
+  `;
+  const post = (rows[0] as Post | undefined) ?? null;
   return post && isPublicPost(post) ? post : null;
-}
+}, ["public-post-by-slug-v1"], { revalidate: 60, tags: ["public-posts"] });
+
+export const getProjects = cache(async (): Promise<Project[]> => {
+  try { return await readProjects(); } catch { return fallbackProjects; }
+});
+
+export const getPosts = cache(async (): Promise<Post[]> => {
+  try { return await readPosts(); } catch { return fallbackPosts; }
+});
+
+export const getPostBySlug = cache(async (slug: string): Promise<Post | null> => {
+  try { return await readPost(slug); } catch {
+    const post = fallbackPosts.find((item) => item.slug === slug) ?? null;
+    return post && isPublicPost(post) ? post : null;
+  }
+});
