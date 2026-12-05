@@ -155,3 +155,15 @@ This migration removes the old project and article records that are no longer pa
 ### Editorial design update
 
 This update introduces a large typographic hero, collection-style project and article cards, a compact mobile menu with animated hamburger-to-X transition, and a keyboard-accessible Quick Find dialog (Ctrl/Cmd+K). It preserves the existing database, admin API, contact form and private environment variables. No database migration or new dependency is required. The reference site's HTML/text structure was accessible, but its rendered visual design and stylesheet could not be retrieved; this is an original interpretation, not an exact clone.
+
+### Personal refinement update
+
+This update is based on the mobile-polished editorial version. It strengthens the hero and About copy, removes the values block, adds practical toolkit descriptions, and explicitly hides the contact honeypot without removing the server-side spam check. The blue accent rule provides a small signature without adding motion or dependencies. The existing compact navbar and mobile shortcut behaviour are unchanged.
+
+The social-sharing PNG and SVG now use only Dawit, with the existing d brand mark. The metadata includes a 32px PNG favicon and a 180px Apple touch icon, alongside the existing SVG and ICO. The footer already computes the copyright year dynamically and was preserved.
+
+The RSS endpoint includes published writing from the existing content reader, canonical URLs, an Atom self link, XML escaping and valid optional dates. It was tested against mocked posts with a local XML parser; after deploying, validate the public URL https://davbitwise.dev/feed.xml at https://validator.w3.org/feed/ . The existing content reader retains its prior fallback behaviour when the database is unavailable. Optional draft articles are in `docs/blog-drafts.md`; they are not published automatically.
+
+**No database migration is required for this update.** Do not rerun older content migrations solely for these changes. Existing project data, database schema, admin authentication, mobile navigation and contact API remain unchanged. Preserve `.env.local` and `.git` when applying the update.
+
+Checks completed: TypeScript, eight Chromium component viewport tests (320–1440px), mobile navigation interactions, hidden honeypot, removed values block, toolkit rows, headline width, RSS XML parsing/escaping/filtering/date handling, and image dimensions. The browser checks use mocked routing and content; a complete production build and live RSS validation are not verified here. Run `npm.cmd run typecheck` and `npm.cmd run build` locally before pushing.

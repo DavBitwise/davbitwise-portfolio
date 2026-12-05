@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Braces, Compass, Lightbulb, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Braces, Compass, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ProjectCard } from "@/components/project-card";
@@ -11,14 +11,14 @@ import { siteConfig } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 const toolkit = [
-  ["Python", "Learning"],
-  ["JavaScript", "Learning"],
-  ["TypeScript", "Building"],
-  ["Next.js", "Building"],
-  ["React", "Learning"],
-  ["PostgreSQL", "Learning"],
-  ["HTML & CSS", "Building"],
-  ["Git & GitHub", "Using"],
+  ["Python", "Learning", "Practising programming fundamentals and small scripts."],
+  ["JavaScript", "Using", "Browser interactions and form submissions."],
+  ["TypeScript", "Building", "Typed components and API routes in this portfolio."],
+  ["Next.js", "Building", "This website, its routes and content dashboard."],
+  ["React", "Using", "Reusable UI, mobile navigation and interactive forms."],
+  ["PostgreSQL", "Using", "Neon tables for projects, articles and contact messages."],
+  ["HTML & CSS", "Building", "Responsive layouts, typography and accessible forms."],
+  ["Git & GitHub", "Using", "Version control and deployment through Vercel."],
 ];
 
 const focus = [
@@ -38,9 +38,9 @@ export default async function HomePage() {
       <main>
         <section className="hero-section editorial-hero" id="top">
           <div className="container">
-            <div className="hero-topline"><span><i aria-hidden="true" /> Personal portfolio / Computer Science</span><span>Independent &amp; curious</span></div>
-            <h1 className="editorial-title">DAWIT<span>.</span><br/>STILL <span className="outline-title">LEARNING.</span></h1>
-            <div className="hero-bottomline"><p className="hero-description">I&apos;m interested in software, design, and the ideas that make technology useful. This is where I share what I build and what I learn.</p><Link className="button button-primary hero-cta" href="#projects">Explore my work <ArrowUpRight size={19}/></Link></div>
+            <div className="hero-topline"><span><i aria-hidden="true" /> Personal portfolio / Computer Science</span><span>Software / Design / Ideas</span></div>
+            <h1 className="editorial-title">DAWIT<span>.</span><br/>BUILDING <span className="outline-title">WHAT&apos;S NEXT.</span></h1>
+            <div className="hero-bottomline"><p className="hero-description">I&apos;m a Computer Science student exploring software and design by building real things. This is where I share my work, experiments, and the lessons behind them.</p><Link className="button button-primary hero-cta" href="#projects">Explore my work <ArrowUpRight size={19}/></Link></div>
             <div className="hero-index"><a href="#about"><span>01 / Profile</span><strong>About me</strong><ArrowUpRight size={20}/></a><a href="#projects"><span>02 / Collection</span><strong>My work <small>{String(projects.length).padStart(2,"0")}</small></strong><ArrowUpRight size={20}/></a><a href="#writing"><span>03 / Journal</span><strong>Writing <small>{String(posts.length).padStart(2,"0")}</small></strong><ArrowUpRight size={20}/></a></div>
           </div>
         </section>
@@ -50,8 +50,8 @@ export default async function HomePage() {
             <div className="section-label"><span className="eyebrow">about</span></div>
             <div className="section-main">
               <p className="section-overline">A little about me</p>
-              <h2 className="section-heading">Learning how technology works, then using it to make things.</h2>
-              <p className="about-copy">I&apos;m Dawit, a Computer Science student interested in how technology works and how thoughtful software can make everyday things easier. I enjoy exploring programming, web development, and the ideas behind useful digital experiences. Right now, I&apos;m strengthening my foundations through coursework, personal projects, and hands-on practice.</p>
+              <h2 className="section-heading">From Computer Science to working software.</h2>
+              <p className="about-copy">I&apos;m Dawit, a Computer Science student interested in the space between software and design. Building this portfolio has given me hands-on experience with responsive interfaces, databases, and deploying a full-stack application. I use personal projects and coursework to explore how software works, and share what I discover along the way.</p>
               <div className="current-badge"><span /> Currently exploring web development and software fundamentals</div>
             </div>
           </div>
@@ -60,24 +60,13 @@ export default async function HomePage() {
         <section className="section skills-section" id="toolkit">
           <div className="container">
             <div className="section-heading-row">
-              <div><span className="eyebrow">toolkit</span><h2 className="section-heading">Things I&apos;m learning and using.</h2></div>
-              <p className="section-side-note">An honest snapshot of the technologies I&apos;m exploring through study and practice.</p>
+              <div><span className="eyebrow">toolkit</span><h2 className="section-heading">Tools I put into practice.</h2></div>
+              <p className="section-side-note">What I use, what I am learning, and how it connects to my work.</p>
             </div>
             <div className="toolkit-list">
-              {toolkit.map(([name, level]) => (
-                <div className="toolkit-item" key={name}><span className="toolkit-name">{name}</span><span className="toolkit-leader" aria-hidden="true" /><span className="toolkit-level">{level}</span></div>
+              {toolkit.map(([name, level, context]) => (
+                <div className="toolkit-item" key={name}><span className="toolkit-name">{name}</span><span className="toolkit-leader" aria-hidden="true" /><span className="toolkit-level">{level}</span><p className="toolkit-context">{context}</p></div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section perspective-section">
-          <div className="container">
-            <div className="section-heading-row"><div><span className="eyebrow">what matters to me</span><h2 className="section-heading">Curiosity first. Progress every day.</h2></div></div>
-            <div className="perspective-grid">
-              <article className="perspective-item"><Lightbulb size={21} /><h3>Curiosity</h3><p>I like asking how things work and exploring the ideas behind the technology I use.</p></article>
-              <article className="perspective-item"><Braces size={21} /><h3>Problem-solving</h3><p>I enjoy breaking a complex problem into smaller pieces and working through them carefully.</p></article>
-              <article className="perspective-item"><Compass size={21} /><h3>Growth</h3><p>I learn through coursework, experiments, mistakes, and the steady practice of building.</p></article>
             </div>
           </div>
         </section>

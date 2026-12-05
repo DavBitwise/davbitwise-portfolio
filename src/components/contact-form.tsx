@@ -26,7 +26,7 @@ export function ContactForm() {
       if (!response.ok) throw new Error(result.error || "Something went wrong. Please try again.");
       form.reset();
       setStatus("success");
-      setMessage("Message sent. Thanks for reaching out — I’ll get back to you soon.");
+      setMessage("Message sent. Thanks for reaching out.");
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : "Unable to send your message right now.");
@@ -43,9 +43,9 @@ export function ContactForm() {
       </div>
       <label>What&apos;s this about?<input name="subject" placeholder="A question, an idea, or just hello" maxLength={140} /></label>
       <label>Your message<textarea name="message" placeholder="Tell me a little about what you have in mind..." rows={4} required minLength={10} maxLength={2000} /></label>
-      <div className="hp-field" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <div className="hp-field" hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="form-bottom">
-        <p className="form-note">Your message goes straight to my private inbox.</p>
+        <p className="form-note">I’ll use your email to reply.</p>
         <button className="button button-primary" type="submit" disabled={pending}>
           {pending ? <><LoaderCircle className="spin" size={17} /> Sending</> : <>Send message <ArrowUpRight size={17} /></>}
         </button>

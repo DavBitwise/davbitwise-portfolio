@@ -520,3 +520,21 @@ html { scroll-padding-top: 76px; }
   .editorial-hero .hero-bottomline { margin-bottom:0; }
   .site-header .brand { gap:7px; }
 }
+
+/* Personal refinement: one subtle blue rule and contextual toolkit rows. */
+.editorial-hero .hero-topline { border-bottom-color: var(--line); }
+.editorial-hero .hero-topline::after { content: ""; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: var(--accent); }
+.editorial-hero .hero-topline { position: relative; }
+.editorial-title { font-size: clamp(46px, 8.2vw, 124px); line-height: .91; }
+.editorial-title .outline-title { display: block; }
+.toolkit-context { grid-column: 1 / -1; margin: 0; color: var(--text-muted); font: 13px/1.55 var(--sans); overflow-wrap: anywhere; }
+.toolkit-item { row-gap: 7px; }
+.toolkit-level { color: var(--accent); font-size: 11px; }
+.hp-field, .hp-field[hidden] { display: none !important; }
+@media (max-width:820px) {
+  .editorial-title { font-size: clamp(40px, 9.3vw, 76px); }
+}
+@media (max-width:520px) {
+  .editorial-title { font-size: clamp(32px, 10.2vw, 54px); }
+  .editorial-title .outline-title { -webkit-text-stroke: 1px var(--text); }
+}
