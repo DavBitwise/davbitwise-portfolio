@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { default: siteConfig.title, template: "%s | DAVBITWISE" },
   description: siteConfig.description,
   applicationName: "DAVBITWISE",
-  keywords: ["Dawit Dereje", "DAVBITWISE", "Computer Science", "Software Development", "Web Development", "Personal Portfolio"],
+  keywords: ["Dawit ", "DAVBITWISE", "Computer Science", "Software Development", "Web Development", "Personal Portfolio"],
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     type: "website",

@@ -40,7 +40,7 @@ export default async function HomePage() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="hero-kicker">personal portfolio</p>
-              <h1 className="hero-name">DAWIT DEREJE<span className="hero-name-cursor" aria-hidden="true">_</span></h1>
+              <h1 className="hero-name">DAWIT <span className="hero-name-cursor" aria-hidden="true">_</span></h1>
               <p className="hero-description">Computer Science student exploring software, the web, and new ideas.</p>
               <Link className="button button-primary hero-cta" href="#projects">See the work <ArrowUpRight size={17} /></Link>
             </div>

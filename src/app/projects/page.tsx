@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Selected work and personal projects by Dawit Dereje.",
+  description: "Selected work and personal projects by Dawit.",
 };
 
 export default async function ProjectsPage() {

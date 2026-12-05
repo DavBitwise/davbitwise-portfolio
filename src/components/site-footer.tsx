@@ -17,7 +17,7 @@ export function SiteFooter() {
         </nav>
         <div className="footer-credit">
           <span>© {new Date().getFullYear()} DAVBITWISE</span>
-          <span>Built and deployed by Dawit D.</span>
+          <span>Built and deployed by Dawit.</span>
         </div>
       </div>
     </footer>

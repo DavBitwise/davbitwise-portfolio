@@ -29,7 +29,7 @@ export async function GET() {
   <rss version="2.0"><channel>
     <title>${escapeXml(siteConfig.name)} — Writing</title>
     <link>${baseUrl}</link>
-    <description>Notes, ideas, and lessons from Dawit Dereje.</description>
+    <description>Notes, ideas, and lessons from Dawit .</description>
     <language>en</language>${items}
   </channel></rss>`;
 
