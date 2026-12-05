@@ -42,7 +42,7 @@ export function ContactForm() {
         <label>Email address<input name="email" type="email" placeholder="jane@example.com" required maxLength={160} /></label>
       </div>
       <label>What&apos;s this about?<input name="subject" placeholder="A question, an idea, or just hello" maxLength={140} /></label>
-      <label>Your message<textarea name="message" placeholder="Tell me a little about what you have in mind..." rows={5} required minLength={10} maxLength={5000} /></label>
+      <label>Your message<textarea name="message" placeholder="Tell me a little about what you have in mind..." rows={4} required minLength={10} maxLength={2000} /></label>
       <div className="hp-field" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="form-bottom">
         <p className="form-note">Your message goes straight to my private inbox.</p>

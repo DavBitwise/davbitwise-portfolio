@@ -55,7 +55,7 @@ export default async function HomePage() {
             <div className="section-main">
               <p className="section-overline">A little about me</p>
               <h2 className="section-heading">Learning how technology works, then using it to make things.</h2>
-              <p className="about-copy">I&apos;m Dawit Dereje, a Computer Science student interested in how technology works and how thoughtful software can make everyday things easier. I enjoy exploring programming, web development, and the ideas behind useful digital experiences. Right now, I&apos;m strengthening my foundations through coursework, personal projects, and hands-on practice.</p>
+              <p className="about-copy">I&apos;m Dawit, a Computer Science student interested in how technology works and how thoughtful software can make everyday things easier. I enjoy exploring programming, web development, and the ideas behind useful digital experiences. Right now, I&apos;m strengthening my foundations through coursework, personal projects, and hands-on practice.</p>
               <div className="current-badge"><span /> Currently exploring web development and software fundamentals</div>
             </div>
           </div>

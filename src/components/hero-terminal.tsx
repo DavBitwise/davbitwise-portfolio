@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const command = "whoami";
 const output = [
-  "Dawit Dereje",
+  "Dawit",
   "Computer Science student",
   "Exploring software and the web",
 ];

@@ -25,13 +25,13 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     url: siteConfig.url,
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dawit Dereje — DAVBITWISE personal portfolio" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dawit — DAVBITWISE personal portfolio" }],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [{ url: "/og-image.png", alt: "Dawit Dereje — DAVBITWISE personal portfolio" }],
+    images: [{ url: "/og-image.png", alt: "Dawit — DAVBITWISE personal portfolio" }],
   },
   icons: { icon: "/favicon.svg" },
 };

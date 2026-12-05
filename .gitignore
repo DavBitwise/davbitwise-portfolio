@@ -1,23 +1,13 @@
-
-# Dependencies
 node_modules/
-
-# Next.js
 .next/
-out/
-build/
-
-# Claude Code
 .claude/
+.vercel/
 
-# Private credentials
 .env*
 !.env.example
 
-# Vercel
-.vercel/
-
-# Generated files
+out/
+build/
 .DS_Store
 *.pem
 *.tsbuildinfo
