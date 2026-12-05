@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Compass, Lightbulb, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Braces, Compass, Lightbulb, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ProjectCard } from "@/components/project-card";
 import { ContactForm } from "@/components/contact-form";
-import { HeroTerminal } from "@/components/hero-terminal";
+
 import { formatPostDate, getPosts, getProjects, getReadTime } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
@@ -30,23 +30,19 @@ const focus = [
 export default async function HomePage() {
   const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
   const featured = projects.slice(0, 3);
-  const latestPost = posts[0];
+  const latestPosts = posts.slice(0, 3);
 
   return (
     <>
       <SiteHeader />
       <main>
-        <section className="hero-section" id="top">
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <p className="hero-kicker">personal portfolio</p>
-              <h1 className="hero-name">DAWIT <span className="hero-name-cursor" aria-hidden="true">_</span></h1>
-              <p className="hero-description">Computer Science student exploring software, the web, and new ideas.</p>
-              <Link className="button button-primary hero-cta" href="#projects">See the work <ArrowUpRight size={17} /></Link>
-            </div>
-            <div className="hero-visual"><HeroTerminal /></div>
+        <section className="hero-section editorial-hero" id="top">
+          <div className="container">
+            <div className="hero-topline"><span><i aria-hidden="true" /> Personal portfolio / Computer Science</span><span>Independent &amp; curious</span></div>
+            <h1 className="editorial-title">DAWIT<span>.</span><br/>STILL <span className="outline-title">LEARNING.</span></h1>
+            <div className="hero-bottomline"><p className="hero-description">I&apos;m interested in software, design, and the ideas that make technology useful. This is where I share what I build and what I learn.</p><Link className="button button-primary hero-cta" href="#projects">Explore my work <ArrowUpRight size={19}/></Link></div>
+            <div className="hero-index"><a href="#about"><span>01 / Profile</span><strong>About me</strong><ArrowUpRight size={20}/></a><a href="#projects"><span>02 / Collection</span><strong>My work <small>{String(projects.length).padStart(2,"0")}</small></strong><ArrowUpRight size={20}/></a><a href="#writing"><span>03 / Journal</span><strong>Writing <small>{String(posts.length).padStart(2,"0")}</small></strong><ArrowUpRight size={20}/></a></div>
           </div>
-          <a className="hero-scroll" href="#about" aria-label="Scroll to about section"><ArrowDown size={20} /></a>
         </section>
 
         <section className="section about-section" id="about">
@@ -108,7 +104,7 @@ export default async function HomePage() {
 
         <section className="section writing-section" id="writing">
           <div className="container writing-inner"><div><span className="eyebrow">writing</span><h2 className="section-heading">Notes, ideas, and things I learn.</h2><p className="writing-intro">A place for practical lessons, thoughts, and reflections from my journey in Computer Science and software.</p><Link className="text-link writing-all-link" href="/blog">All writing <ArrowUpRight size={16} /></Link></div>
-            {latestPost ? <Link className="latest-post-card" href={`/blog/${latestPost.slug}`}><div className="post-card-meta"><span>{formatPostDate(latestPost.createdAt)}</span><span>{getReadTime(latestPost.content)} min read</span></div><h3>{latestPost.title}</h3><p>{latestPost.excerpt}</p><span className="post-read">Read article <ArrowRight size={15} /></span></Link> : <div className="latest-post-card"><span className="post-card-meta">The journal</span><h3>New writing is on the way.</h3><p>I&apos;ll share notes and ideas here as I learn.</p></div>}
+            {latestPosts.length ? <div className="writing-collection">{latestPosts.map(post => <Link key={post.id} className="latest-post-card" href={`/blog/${post.slug}`}><div className="post-card-meta"><span>{formatPostDate(post.createdAt)}</span><span>{getReadTime(post.content)} min read</span></div><h3>{post.title}</h3><p>{post.excerpt}</p><span className="post-read">Read article <ArrowRight size={15} /></span></Link>)}</div> : <div className="latest-post-card"><span className="post-card-meta">The journal</span><h3>New writing is on the way.</h3><p>I&apos;ll share notes and ideas here as I learn.</p></div>}
           </div>
         </section>
 

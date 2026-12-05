@@ -2,7 +2,7 @@ import { ArrowUpRight, Github, Globe2, LockKeyhole } from "lucide-react";
 import type { Project } from "@/lib/content";
 
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
-  const status = project.liveUrl ? "Shipped" : project.featured ? "Active development" : "Maintained";
+  const status = project.liveUrl ? "Shipped" : project.featured ? "Featured project" : "Personal project";
 
   return (
     <article className="project-card">
@@ -26,7 +26,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             {project.githubUrl ? (
               <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"><Github size={15} /> GitHub</a>
             ) : (
-              <span className="project-private"><LockKeyhole size={14} /> Source not public</span>
+              <span className="project-private"><LockKeyhole size={14} /> Source link not provided</span>
             )}
             {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"><Globe2 size={15} /> Live site</a>}
           </div>

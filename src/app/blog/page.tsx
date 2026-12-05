@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Notes, ideas, and lessons from Dawit  Computer Science and software journey.",
+  description: "Notes, ideas, and lessons from Dawit’s Computer Science and software journey.",
 };
 
 export default async function BlogPage() {

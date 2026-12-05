@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { QuickFind } from "./quick-find";
 
 const links = [
   { href: "/#projects", label: "Work" },
@@ -13,67 +14,76 @@ const links = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const dialog = useRef<HTMLDialogElement>(null);
+  const menuArea = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
 
-  function closeMenu() {
-    dialog.current?.close();
-    setOpen(false);
-  }
-
-  function openMenu() {
-    if (!dialog.current?.open) {
-      dialog.current?.showModal();
-      setOpen(true);
-    }
-  }
+  useEffect(() => { setOpen(false); }, [pathname]);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 981px)");
-    const onResize = () => { if (desktop.matches) { dialog.current?.close(); setOpen(false); } };
+    const desktop = window.matchMedia("(min-width: 821px)");
+    const onResize = () => { if (desktop.matches) setOpen(false); };
     desktop.addEventListener("change", onResize);
     return () => desktop.removeEventListener("change", onResize);
   }, []);
 
   useEffect(() => {
-    dialog.current?.close();
-    setOpen(false);
-  }, [pathname]);
+    if (!open) return;
+    const onPointer = (event: PointerEvent) => {
+      if (event.target instanceof Node && !menuArea.current?.contains(event.target)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
-  const renderLinks = (mobile: boolean) => <>
-    {links.map((link) => (
-      <Link key={link.href} href={link.href} prefetch={false}
-        aria-current={link.href === "/blog" && pathname.startsWith("/blog") ? "page" : undefined}
-        onClick={mobile ? closeMenu : undefined}>{link.label}</Link>
-    ))}
-    <Link className="nav-cta" href="/#contact" prefetch={false} onClick={mobile ? closeMenu : undefined}>
-      Let&apos;s talk <ArrowUpRight size={15} aria-hidden="true" />
+  const renderLinks = (mobile: boolean) => links.map((link) => (
+    <Link key={link.href} href={link.href} prefetch={false}
+      className={mobile && link.label === "Contact" ? "mobile-contact-link" : undefined}
+      aria-current={link.href === "/blog" && pathname.startsWith("/blog") ? "page" : undefined}
+      onClick={mobile ? () => {
+        toggle.current?.focus({ preventScroll: true });
+        setOpen(false);
+      } : undefined}>
+      {link.label}{mobile && link.label === "Contact" && <ArrowUpRight size={15} aria-hidden="true" />}
     </Link>
-  </>;
+  ));
 
   return (
     <header className="site-header">
       <div className="container nav-shell">
-        <Link href="/" className="brand" aria-label="Davbitwise home" prefetch={false}>
-          <span className="brand-mark" aria-hidden="true">d<span>.</span></span>
-          <span>DAVBITWISE</span>
+        <Link href="/" className="brand" aria-label="Davbitwise home" prefetch={false} onClick={() => setOpen(false)}>
+          <span>DAVBITWISE<span className="brand-period">.</span></span>
         </Link>
-        <nav className="nav-links" aria-label="Main navigation">{renderLinks(false)}</nav>
-        <button ref={toggle} className="mobile-menu" type="button" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-navigation" onClick={openMenu}>
-          <Menu size={24} aria-hidden="true" />
-        </button>
-      </div>
-      <dialog ref={dialog} id="mobile-navigation" className="mobile-nav-dialog" aria-label="Mobile navigation" onClose={() => {
-        setOpen(false);
-        if (toggle.current && window.matchMedia("(max-width: 980px)").matches) toggle.current.focus({ preventScroll: true });
-      }}>
-        <div className="mobile-nav-top">
-          <span className="mobile-nav-brand">DAVBITWISE</span>
-          <button type="button" className="mobile-menu-close" aria-label="Close menu" onClick={closeMenu}><X size={24} aria-hidden="true" /></button>
+        <nav className="nav-links" aria-label="Main navigation">
+          {renderLinks(false)}
+        </nav>
+        <div className="header-actions"><QuickFind onOpen={() => setOpen(false)} />
+        <Link className="nav-cta" href="/#contact" prefetch={false}>Let&apos;s talk <ArrowUpRight size={14} aria-hidden="true" /></Link>
+        <div className="mobile-nav-area" ref={menuArea} onBlur={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false);
+        }}>
+          <button ref={toggle} className="mobile-menu" type="button"
+            aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
+            aria-controls="mobile-navigation" onClick={() => setOpen((value) => !value)}>
+            <span className="menu-icon" aria-hidden="true"><span /><span /><span /></span>
+          </button>
+          <nav id="mobile-navigation" className="mobile-nav-panel" aria-label="Mobile navigation"
+            data-open={open} inert={!open}>
+            {renderLinks(true)}
+          </nav>
         </div>
-        <nav className="mobile-nav-links" aria-label="Mobile menu">{renderLinks(true)}</nav>
-      </dialog>
+        </div>
+      </div>
     </header>
   );
 }
