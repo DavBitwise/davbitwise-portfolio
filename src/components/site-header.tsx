@@ -46,7 +46,7 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const renderLinks = (mobile: boolean) => links.map((link) => (
+  const renderLinks = (mobile: boolean) => (mobile ? [{ href: "/#about", label: "About" }, ...links] : links).map((link) => (
     <Link key={link.href} href={link.href} prefetch={false}
       className={mobile && link.label === "Contact" ? "mobile-contact-link" : undefined}
       aria-current={link.href === "/blog" && pathname.startsWith("/blog") ? "page" : undefined}
@@ -62,6 +62,11 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container nav-shell">
         <Link href="/" className="brand" aria-label="Davbitwise home" prefetch={false} onClick={() => setOpen(false)}>
+          <svg className="header-logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="58" height="58" rx="13" fill="#0D0F14" stroke="#75CBFF" strokeWidth="2" />
+            <path d="M40 14v36h-7V46c-2 3-5 5-10 5-9 0-15-7-15-17s6-17 15-17c5 0 8 2 10 5v-8h7Zm-16 31c6 0 9-4 9-11s-3-11-9-11-9 4-9 11 3 11 9 11Z" fill="#E8EDF5" transform="translate(7 0) scale(.9)" />
+            <circle cx="49" cy="49" r="4" fill="#75CBFF" />
+          </svg>
           <span>DAVBITWISE<span className="brand-period">.</span></span>
         </Link>
         <nav className="nav-links" aria-label="Main navigation">

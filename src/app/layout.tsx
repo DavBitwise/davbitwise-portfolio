@@ -33,7 +33,10 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [{ url: "/og-image.png", alt: "Dawit — DAVBITWISE personal portfolio" }],
   },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: [
+    { url: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48 64x64", type: "image/x-icon" },
+    { url: "/favicon.svg?v=2", sizes: "any", type: "image/svg+xml" },
+  ] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
