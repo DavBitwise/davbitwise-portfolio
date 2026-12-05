@@ -5,7 +5,7 @@ import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { AdminLoginForm } from "@/components/admin-login-form";
 import { isAdmin } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "Admin Login" };
+export const metadata: Metadata = { title: "Admin Login", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminLoginPage() {
