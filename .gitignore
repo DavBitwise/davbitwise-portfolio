@@ -12,3 +12,6 @@ build/
 *.pem
 *.tsbuildinfo
 .git/
+
+.vercel
+.env*

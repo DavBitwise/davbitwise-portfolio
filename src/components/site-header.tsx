@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { QuickFind } from "./quick-find";
+import { GlassMotion } from "./glass-motion";
+import { BrandWordmark } from "./brand-wordmark";
 
 const links = [
+  { href: "/#about", label: "About" },
   { href: "/#projects", label: "Work" },
   { href: "/blog", label: "Writing" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -17,6 +18,57 @@ export function SiteHeader() {
   const menuArea = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const scrollPosition = () => Math.max(0, Math.min(window.scrollY,
+      Math.max(0, document.documentElement.scrollHeight - window.innerHeight)));
+    let anchorY = scrollPosition();
+    let scrolledState = anchorY > 32;
+    let hiddenState = false;
+    let frame = 0;
+    setScrolled(scrolledState);
+    setHidden(false);
+
+    const update = () => {
+      frame = 0;
+      const y = scrollPosition();
+      const nextScrolled = y > 32;
+      if (nextScrolled !== scrolledState) {
+        scrolledState = nextScrolled;
+        setScrolled(nextScrolled);
+      }
+      // Hysteresis prevents tiny touchpad movements from making the bar flicker.
+      // Never hide near the top or while the mobile menu is open.
+      let nextHidden = hiddenState;
+      if (open || y < 88) {
+        nextHidden = false;
+        anchorY = y;
+      } else {
+        const delta = y - anchorY;
+        if (delta > 18 && y > 112) {
+          nextHidden = true;
+          anchorY = y;
+        } else if (delta < -12) {
+          nextHidden = false;
+          anchorY = y;
+        }
+      }
+      if (nextHidden !== hiddenState) {
+        hiddenState = nextHidden;
+        setHidden(nextHidden);
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [open, pathname]);
 
   useEffect(() => { setOpen(false); }, [pathname]);
 
@@ -46,7 +98,7 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const renderLinks = (mobile: boolean) => (mobile ? [{ href: "/#about", label: "About" }, ...links] : links).map((link) => (
+  const renderLinks = (mobile: boolean) => (mobile ? [...links, { href: "/#contact", label: "Contact" }] : links).map((link) => (
     <Link key={link.href} href={link.href} prefetch={false}
       className={mobile && link.label === "Contact" ? "mobile-contact-link" : undefined}
       aria-current={link.href === "/blog" && pathname.startsWith("/blog") ? "page" : undefined}
@@ -59,25 +111,22 @@ export function SiteHeader() {
   ));
 
   return (
-    <header className="site-header">
+    <header className="site-header v2-header studio-header" data-scrolled={scrolled} data-hidden={hidden} data-menu-open={open}>
+      <GlassMotion />
+      <a href="#main-content" className="v2-skip">Skip to content</a>
       <div className="container nav-shell">
         <Link href="/" className="brand" aria-label="Davbitwise home" prefetch={false} onClick={() => setOpen(false)}>
-          <svg className="header-logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false">
-            <rect x="3" y="3" width="58" height="58" rx="13" fill="#0D0F14" stroke="#75CBFF" strokeWidth="2" />
-            <path d="M40 14v36h-7V46c-2 3-5 5-10 5-9 0-15-7-15-17s6-17 15-17c5 0 8 2 10 5v-8h7Zm-16 31c6 0 9-4 9-11s-3-11-9-11-9 4-9 11 3 11 9 11Z" fill="#E8EDF5" transform="translate(7 0) scale(.9)" />
-            <circle cx="49" cy="49" r="4" fill="#75CBFF" />
-          </svg>
-          <span>DAVBITWISE<span className="brand-period">.</span></span>
+          <BrandWordmark />
         </Link>
         <nav className="nav-links" aria-label="Main navigation">
           {renderLinks(false)}
         </nav>
-        <div className="header-actions"><QuickFind onOpen={() => setOpen(false)} />
-        <Link className="nav-cta" href="/#contact" prefetch={false}>Let&apos;s talk <ArrowUpRight size={14} aria-hidden="true" /></Link>
+        <div className="header-actions">
+        <Link className="nav-cta glass-control glass-primary" href="/#contact" prefetch={false}>Contact <ArrowUpRight size={14} aria-hidden="true" /></Link>
         <div className="mobile-nav-area" ref={menuArea} onBlur={(event) => {
           if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false);
         }}>
-          <button ref={toggle} className="mobile-menu" type="button"
+          <button ref={toggle} className="mobile-menu glass-control glass-icon" type="button"
             aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
             aria-controls="mobile-navigation" onClick={() => setOpen((value) => !value)}>
             <span className="menu-icon" aria-hidden="true"><span /><span /><span /></span>

@@ -38,15 +38,15 @@ export function ContactForm() {
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="form-row">
-        <label>Your name<input name="name" placeholder="Jane Smith" required minLength={2} maxLength={80} /></label>
-        <label>Email address<input name="email" type="email" placeholder="jane@example.com" required maxLength={160} /></label>
+        <label>Your name<input name="name" placeholder="Your name" autoComplete="name" required minLength={2} maxLength={80} /></label>
+        <label>Email address<input name="email" type="email" placeholder="you@example.com" autoComplete="email" required maxLength={160} /></label>
       </div>
-      <label>What&apos;s this about?<input name="subject" placeholder="A question, an idea, or just hello" maxLength={140} /></label>
-      <label>Your message<textarea name="message" placeholder="Tell me a little about what you have in mind..." rows={4} required minLength={10} maxLength={2000} /></label>
+      <label>What&apos;s this about?<input name="subject" placeholder="What’s on your mind?" maxLength={140} /></label>
+      <label>Your message<textarea name="message" placeholder="Your message…" rows={4} required minLength={10} maxLength={2000} /></label>
       <div className="hp-field" hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="form-bottom">
         <p className="form-note">I’ll use your email to reply.</p>
-        <button className="button button-primary" type="submit" disabled={pending}>
+        <button className="button button-primary glass-control glass-primary" type="submit" disabled={pending}>
           {pending ? <><LoaderCircle className="spin" size={17} /> Sending</> : <>Send message <ArrowUpRight size={17} /></>}
         </button>
       </div>

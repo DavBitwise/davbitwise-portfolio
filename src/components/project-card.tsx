@@ -1,36 +1,37 @@
-import { ArrowUpRight, Github, Globe2, LockKeyhole } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Github, Globe2 } from "lucide-react";
 import type { Project } from "@/lib/content";
+import { siteConfig } from "@/lib/site";
 
-export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
-  const status = project.liveUrl ? "Shipped" : project.featured ? "Featured project" : "Personal project";
+function safeUrl(value: string | null) {
+  if (!value) return null;
+  try { const url = new URL(value); return ["http:", "https:"].includes(url.protocol) ? url.href : null; } catch { return null; }
+}
 
+export function ProjectCard({project}: { project: Project; index?: number }) {
+  const isPortfolio = /^davbitwise(?:\.dev)?\s+portfolio$/i.test(project.title.trim());
+  const live = safeUrl(project.liveUrl) || (isPortfolio ? siteConfig.url : null);
+  const source = safeUrl(project.githubUrl) || (isPortfolio ? "https://github.com/DavBitwise/davbitwise-portfolio" : null);
   return (
-    <article className="project-card">
-      <div className="project-meta-column">
-        <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
-        <span className={`project-status ${project.liveUrl ? "is-shipped" : ""}`}>
-          <span />{status}
-        </span>
+    <article className="sig-project-card" data-reveal>
+      <div className={`sig-project-visual ${isPortfolio ? "sig-portfolio-visual" : "sig-project-fallback"}`}>
+        {isPortfolio ? (
+          <div className="sig-browser-frame">
+            <div className="sig-browser-bar" aria-hidden="true"><span /><span /><span /><span className="sig-browser-address">davbitwise.dev</span></div>
+            <Image src="/media/portfolio-preview.webp" alt="Screenshot of the redesigned Davbitwise portfolio home page" width={1280} height={800} unoptimized sizes="(max-width: 900px) 100vw, 650px" className="sig-project-image" />
+          </div>
+        ) : (
+          <div className="sig-project-cover"><span>{project.title}</span><div>{project.stack.slice(0, 3).join(" / ")}</div></div>
+        )}
       </div>
-      <div className="project-main-column">
-        <div className="project-title-line">
-          <h3>{project.title}</h3>
-          <ArrowUpRight size={19} aria-hidden="true" />
-        </div>
+      <div className="sig-project-info">
+        <h3>{project.title}</h3>
         <p>{project.description}</p>
-        <div className="project-bottom-line">
-          <div className="tag-list">
-            {project.stack.map((item) => <span className="tag" key={item}>{item}</span>)}
-          </div>
-          <div className="project-links">
-            {project.githubUrl ? (
-              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"><Github size={15} /> GitHub</a>
-            ) : (
-              <span className="project-private"><LockKeyhole size={14} /> Source link not provided</span>
-            )}
-            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"><Globe2 size={15} /> Live site</a>}
-          </div>
-        </div>
+        <ul className="sig-tech-list">{project.stack.map((item, i) => <li key={`${item}-${i}`}>{item}</li>)}</ul>
+        {(live || source) && <div className="sig-project-actions">
+          {live && <a className="glass-control glass-primary" href={live} target="_blank" rel="noopener noreferrer"><Globe2 size={17} /> Live site <ArrowUpRight size={16} /></a>}
+          {source && <a className="glass-control glass-secondary" href={source} target="_blank" rel="noopener noreferrer"><Github size={17} /> Source code <ArrowUpRight size={16} /></a>}
+        </div>}
       </div>
     </article>
   );
