@@ -2,10 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { GlassMotion } from "./glass-motion";
 import { BrandWordmark } from "./brand-wordmark";
+
+type Theme = "dark" | "light";
+const themeStorageKey = "davbitwise-theme";
+// Applies the saved choice at first paint. The header owns the attribute,
+// so this does not require changes to the application's root layout.
+const initializeTheme = `try{var t=localStorage.getItem("davbitwise-theme");if(t==="light"||t==="dark")document.currentScript.parentElement.dataset.theme=t}catch(e){}`;
 
 const links = [
   { href: "/#about", label: "About" },
@@ -20,6 +26,26 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [theme, setTheme] = useState<Theme>("dark");
+
+  useLayoutEffect(() => {
+    const syncTheme = () => {
+      try { setTheme(localStorage.getItem(themeStorageKey) === "light" ? "light" : "dark"); }
+      catch { /* Storage may be unavailable; the in-memory choice still works. */ }
+    };
+    syncTheme();
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === themeStorageKey || event.key === null) syncTheme();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try { localStorage.setItem(themeStorageKey, next); } catch { /* optional persistence */ }
+  }
 
   useEffect(() => {
     const scrollPosition = () => Math.max(0, Math.min(window.scrollY,
@@ -111,7 +137,8 @@ export function SiteHeader() {
   ));
 
   return (
-    <header className="site-header v2-header studio-header" data-scrolled={scrolled} data-hidden={hidden} data-menu-open={open}>
+    <header className="site-header v2-header studio-header" data-scrolled={scrolled} data-hidden={hidden} data-menu-open={open} data-theme={theme} suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
       <GlassMotion />
       <a href="#main-content" className="v2-skip">Skip to content</a>
       <div className="container nav-shell">
@@ -122,6 +149,12 @@ export function SiteHeader() {
           {renderLinks(false)}
         </nav>
         <div className="header-actions">
+        <button type="button" className="theme-toggle glass-control glass-icon" onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          title={theme === "dark" ? "Light mode" : "Dark mode"}>
+          <Sun className="theme-sun" size={19} strokeWidth={1.9} aria-hidden="true" />
+          <Moon className="theme-moon" size={19} strokeWidth={1.9} aria-hidden="true" />
+        </button>
         <Link className="nav-cta glass-control glass-primary" href="/#contact" prefetch={false}>Contact <ArrowUpRight size={14} aria-hidden="true" /></Link>
         <div className="mobile-nav-area" ref={menuArea} onBlur={(event) => {
           if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false);
