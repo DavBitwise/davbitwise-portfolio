@@ -13,9 +13,9 @@ import { siteConfig } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 const toolkit = [
-  { icon: Code2, name: "Interfaces & web", tools: ["HTML", "CSS", "JavaScript", "React", "Next.js"], description: "Building responsive pages, reusable components and accessible interfaces." },
-  { icon: Braces, name: "Programming", tools: ["Python", "TypeScript"], description: "Practising programming fundamentals, small scripts and typed application code." },
-  { icon: Database, name: "Data & deployment", tools: ["PostgreSQL", "Neon", "Git", "GitHub", "Vercel"], description: "Connecting applications to a database and deploying working software to the web." },
+  { icon: Code2, name: "Interfaces & web", tools: ["HTML", "CSS", "JavaScript", "React", "Next.js"], description: "Responsive layouts, reusable React components and navigation in this portfolio." },
+  { icon: Braces, name: "Programming", tools: ["Python", "TypeScript"], description: "Python for programming and small scripts; TypeScript for typed web application code." },
+  { icon: Database, name: "Data & deployment", tools: ["PostgreSQL", "Neon", "Git", "GitHub", "Vercel"], description: "Neon stores the site content; Git and GitHub track changes, and Vercel deploys updates." },
 ];
 
 export default async function HomePage() {
@@ -28,8 +28,8 @@ export default async function HomePage() {
           <div className="sig-hero-copy">
             <p className="sig-role">Computer Science student</p>
             <h1 id="hero-heading">Hi, I’m<br /><span>Dawit.</span></h1>
-            <p className="sig-hero-lead">Building real things while learning how they work.</p>
-            <p className="sig-hero-description">I’m exploring software development and interface design through personal projects. This is where I share what I build and what I learn.</p>
+            <p className="sig-hero-lead">I build web interfaces and full-stack projects.</p>
+            <p className="sig-hero-description">I work with Python and Next.js, and I’m interested in software development internships and opportunities to contribute to real projects.</p>
             <div className="sig-hero-actions">
               <Link href="#projects" className="glass-control glass-primary">Explore my work <ArrowDown size={19} aria-hidden="true" /></Link>
               <div className="sig-socials" aria-label="Social links">
@@ -47,7 +47,7 @@ export default async function HomePage() {
         <section id="projects" className="sig-work sig-light" aria-labelledby="work-heading">
           <div className="sig-container">
             <div className="sig-section-head" data-reveal>
-              <div><h2 id="work-heading">Selected work<span>.</span></h2><p>Personal projects and practical experiments with software.</p></div>
+              <div><h2 id="work-heading">Selected work<span>.</span></h2><p>A closer look at the software I’ve built.</p></div>
               <Link href="/projects" className="glass-control glass-secondary">All projects <ArrowUpRight size={18} /></Link>
             </div>
             <div className="sig-projects">
@@ -59,19 +59,18 @@ export default async function HomePage() {
         <section id="about" className="sig-about sig-container" aria-labelledby="about-heading">
           <div className="sig-about-title" data-reveal>
             <p className="sig-section-label">About me</p>
-            <h2 id="about-heading">Computer Science,<br /> <span>put into practice.</span></h2>
+            <h2 id="about-heading">Beyond the<br /> <span>interface.</span></h2>
           </div>
           <div className="sig-about-copy" data-reveal>
-            <p className="sig-about-intro">I’m Dawit, a Computer Science student interested in how software works and how thoughtful interfaces make technology easier to use.</p>
-            <p>I learn through coursework and personal projects, from programming fundamentals to building and deploying full-stack web applications. This portfolio is one example: it connects a responsive frontend to a database, a content dashboard, and a contact form.</p>
-            <p>I’m continuing to develop my skills in web development, software design, and working with data.</p>
+            <p className="sig-about-intro">I’m interested in what happens beyond the interface: how applications handle data, respond to errors and reach the people who use them.</p>
+            <p>This portfolio connects a responsive frontend to PostgreSQL, a private content dashboard and a contact form. It has also given me hands-on experience with version control and deploying changes through GitHub and Vercel.</p>
             <a href={siteConfig.socials.github} target="_blank" rel="noopener noreferrer" className="sig-inline-link"><Github size={18} /> Find me on GitHub <ArrowUpRight size={16} /></a>
           </div>
         </section>
 
         <section id="toolkit" className="sig-toolkit" aria-labelledby="toolkit-heading">
           <div className="sig-container">
-            <div className="sig-section-head" data-reveal><div><h2 id="toolkit-heading">My toolkit<span>.</span></h2><p>Technologies I use and continue to learn.</p></div></div>
+            <div className="sig-section-head" data-reveal><div><h2 id="toolkit-heading">My toolkit<span>.</span></h2><p>The tools behind my work and ongoing programming practice.</p></div></div>
             <div className="sig-toolkit-grid">
               {toolkit.map(({ icon: Icon, name, tools, description }) => (
                 <article className="sig-tool-card" key={name} data-reveal>
@@ -86,7 +85,7 @@ export default async function HomePage() {
 
         <section id="writing" className="sig-writing sig-container" aria-labelledby="writing-heading">
           <div className="sig-section-head" data-reveal>
-            <div><h2 id="writing-heading">Notes &amp; writing<span>.</span></h2><p>Practical lessons from studying and building software.</p></div>
+            <div><h2 id="writing-heading">Notes &amp; writing<span>.</span></h2><p>Build notes, technical discoveries and fixes.</p></div>
             <Link href="/blog" className="glass-control glass-secondary">All writing <ArrowUpRight size={18} /></Link>
           </div>
           <div className="sig-writing-grid">

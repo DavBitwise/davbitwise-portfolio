@@ -553,3 +553,55 @@ body:has(.studio-header[data-theme="light"]) .sig-article-end {border-color:#ded
   body:has(.studio-header[data-theme="light"]) .studio-header .nav-shell,
   body:has(.studio-header[data-theme="light"]) .studio-header[data-scrolled="true"] .nav-shell {background:#faf8fc;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* Signature hero reflection. A single, restrained, pointer-driven effect;
+   the actual glass artwork remains the same image. */
+.sig-hero-art {
+  --glass-x:50%; --glass-y:50%;
+  --art-rx:0deg; --art-ry:0deg;
+}
+.sig-hero-image {
+  transform:perspective(1100px) scale(1);
+  transition:transform .48s cubic-bezier(.2,.7,.2,1),filter .35s ease;
+}
+.sig-hero-art::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  border-radius:inherit;
+  background:radial-gradient(ellipse 45% 44% at var(--glass-x) var(--glass-y),
+    rgba(240,228,255,.23) 0%,rgba(167,136,253,.13) 38%,transparent 100%);
+  mix-blend-mode:screen;
+  transition:opacity .35s ease;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .sig-hero-art[data-reflecting="true"]:hover .sig-hero-image {
+    transform:perspective(1100px) rotateX(var(--art-rx)) rotateY(var(--art-ry)) scale(1.045);
+    filter:saturate(1.09) brightness(1.045);
+    transition:transform .17s ease-out,filter .35s ease;
+  }
+  .sig-hero-art[data-reflecting="true"]:hover::before { opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sig-hero-image,.sig-hero-art::before { transition:none; transform:none; }
+}
+
+/* A compact, fact-based portfolio case study, not another project card. */
+.sig-case-study {padding-block:clamp(60px,8vw,105px)}
+.sig-case-heading {margin-bottom:32px}
+.sig-case-heading h2 {font-size:clamp(32px,4vw,52px);line-height:1.15;letter-spacing:-.045em;font-weight:660;margin:0 0 12px}
+.sig-case-heading h2 span {color:var(--sig-accent)}
+.sig-case-heading p {color:var(--sig-muted);margin:0}
+.sig-case-list {border-top:1px solid var(--sig-line);margin-bottom:25px}
+.sig-case-row {display:grid;grid-template-columns:48px minmax(140px,.45fr) minmax(0,1fr);gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--sig-line)}
+.sig-case-icon {display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--sig-line);border-radius:13px;color:var(--sig-accent);background:var(--sig-surface)}
+.sig-case-row h3 {font-size:18px;letter-spacing:-.02em;margin:0}
+.sig-case-row p {font-size:15px;line-height:1.75;color:var(--sig-muted);margin:0}
+@media(max-width:560px) {
+  .sig-case-row {grid-template-columns:44px minmax(0,1fr);gap:10px 15px;padding:19px 0}
+  .sig-case-icon {width:44px;height:44px}
+  .sig-case-row p {grid-column:2}
+}

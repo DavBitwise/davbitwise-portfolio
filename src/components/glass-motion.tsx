@@ -17,13 +17,16 @@ export function GlassMotion() {
       frame = 0;
       active?.style.removeProperty("--glass-x");
       active?.style.removeProperty("--glass-y");
+      active?.style.removeProperty("--art-rx");
+      active?.style.removeProperty("--art-ry");
+      active?.removeAttribute("data-reflecting");
       active = null;
     };
 
     const move = (event: PointerEvent) => {
       if (event.pointerType === "touch" || motion.matches) return;
       const control = event.target instanceof Element
-        ? event.target.closest<HTMLElement>(".glass-control")
+        ? event.target.closest<HTMLElement>(".glass-control, .sig-hero-art")
         : null;
       if (!control || control.matches(":disabled")) { reset(); return; }
       if (control !== active) { reset(); active = control; }
@@ -35,8 +38,17 @@ export function GlassMotion() {
         if (!active) return;
         const rect = active.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        active.style.setProperty("--glass-x", `${Math.min(100, Math.max(0, 100 * (x - rect.left) / rect.width))}%`);
-        active.style.setProperty("--glass-y", `${Math.min(100, Math.max(0, 100 * (y - rect.top) / rect.height))}%`);
+        const px = Math.min(100, Math.max(0, 100 * (x - rect.left) / rect.width));
+        const py = Math.min(100, Math.max(0, 100 * (y - rect.top) / rect.height));
+        active.style.setProperty("--glass-x", `${px}%`);
+        active.style.setProperty("--glass-y", `${py}%`);
+        // The frame stays fixed while only the image tilts. This keeps
+        // pointer tracking stable and never produces layout shifts.
+        if (active.classList.contains("sig-hero-art")) {
+          active.style.setProperty("--art-rx", `${(50 - py) * .055}deg`);
+          active.style.setProperty("--art-ry", `${(px - 50) * .055}deg`);
+          active.dataset.reflecting = "true";
+        }
       });
     };
 
