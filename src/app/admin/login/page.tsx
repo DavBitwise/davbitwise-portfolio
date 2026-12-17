@@ -3,12 +3,31 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { AdminLoginForm } from "@/components/admin-login-form";
+import { BrandWordmark } from "@/components/brand-wordmark";
 import { isAdmin } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "Admin Login", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Workspace sign in", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminLoginPage() {
   if (await isAdmin()) redirect("/admin");
-  return <main className="login-page"><div className="login-card"><Link href="/" className="brand"><span className="brand-mark">d<span>.</span></span><span>DAVBITWISE</span></Link><div className="login-icon"><LockKeyhole size={22} /></div><span className="eyebrow">PRIVATE AREA</span><h1>Welcome back.</h1><p>Sign in to manage your projects, writing and contact messages.</p><AdminLoginForm /><Link className="login-back" href="/"><ArrowLeft size={15} /> Return to website</Link></div><span className="login-footnote">DAVBITWISE / CONTENT MANAGEMENT</span></main>;
+  return (
+    <main className="ws-login">
+      <div className="ws-login-visual" aria-hidden="true">
+        <BrandWordmark />
+        <div className="ws-login-art"><img src="/media/hero-d.webp" alt="" width={580} height={580} /></div>
+        <p>Manage your portfolio.</p>
+      </div>
+      <div className="ws-login-content">
+        <Link className="ws-back" href="/"><ArrowLeft size={17} /> Back to website</Link>
+        <div className="ws-login-box">
+          <div className="ws-login-brand"><BrandWordmark /></div>
+          <div className="ws-login-icon"><LockKeyhole size={23} strokeWidth={1.8} /></div>
+          <h1>Sign in to your workspace</h1>
+          <p>Enter your administrator password to manage projects, articles and messages.</p>
+          <AdminLoginForm />
+        </div>
+      </div>
+    </main>
+  );
 }
